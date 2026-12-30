@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamGuard — Mbatha's TechSolutions</title>
+  <style>
+    :root {
+      --bg-canvas: #06080f;
+      --bg-nav: rgba(11, 14, 23, 0.9);
+      --bg-subnav: #090c15;
+      --card-top: #121a2d;
+      --card-bottom: #0b0f1b;
+      --surface-pill: rgba(255, 255, 255, 0.045);
+      --surface-pill-hover: rgba(255, 255, 255, 0.085);
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.14);
+
+      --gold: #f0c954;
+      --gold-bright: #f7d875;
+      --gold-soft: rgba(240, 201, 84, 0.12);
+      --gold-border: rgba(240, 201, 84, 0.36);
+
+      --crimson: #ef4444;
+      --crimson-text: #fca5a5;
+      --crimson-soft: rgba(239, 68, 68, 0.12);
+      --crimson-border: rgba(239, 68, 68, 0.34);
+
+      --amber: #f59e0b;
+      --emerald: #10b981;
+
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --muted: #8b9bb4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      background:
+        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(28, 43, 79, 0.45), transparent 70%),
+        var(--bg-canvas);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== Top Header (Matches Mbatha's TechSolutions Navbar) ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-nav);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #172036, #0b0f1b);
+      border: 1px solid var(--gold-border);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(240, 201, 84, 0.14);
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .brand-wordmark .white { color: var(--text); }
+    .brand-wordmark .gold { color: var(--gold); }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+
+    /* Centered Pill Input (Mirrors Website Search Bar) */
+    .source-pill {
+      flex: 1;
+      max-width: 470px;
+      min-width: 260px;
+      display: flex;
+      align-items: center;
+      background: #0d1220;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 5px 4px 16px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .source-pill:focus-within {
+      border-color: var(--gold-border);
+      box-shadow: 0 0 0 3px rgba(240, 201, 84, 0.1);
+    }
+
+    .source-prefix {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-right: 12px;
+      margin-right: 12px;
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .source-pill input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.86rem;
+      outline: none;
+      min-width: 0;
+    }
+    .source-pill input::placeholder { color: #64748b; }
+
+    .pill-go-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--gold);
+      color: #090c15;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .pill-go-btn:hover { background: var(--gold-bright); transform: scale(1.04); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+    }
+    .status-chip.alert {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-border);
+      color: var(--crimson-text);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .live-dot.live {
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+    }
+    .live-dot.alert {
+      background: var(--crimson);
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.28);
+    }
+
+    .btn-gold {
+      border: none;
+      background: var(--gold);
+      color: #090c15;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .btn-gold:hover { background: var(--gold-bright); transform: translateY(-1px); }
+
+    .btn-ghost-danger {
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      color: var(--crimson-text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-ghost-danger:hover { background: rgba(239, 68, 68, 0.22); }
+
+    /* ===== Sub-Navigation Bar (Quick Pills) ===== */
+    .subnav {
+      background: var(--bg-subnav);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subnav-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 9px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quick-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sub-pill {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .sub-pill:hover {
+      background: var(--surface-pill);
+      color: var(--text);
+    }
+    .sub-pill.active {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .sub-pill.muted-off {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-border);
+      color: var(--crimson-text);
+    }
+
+    .subnav-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    .subnav-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .subnav-meta strong { color: var(--text-secondary); font-weight: 600; }
+
+    /* ===== Bento Dashboard Shell ===== */
+    .shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 22px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .error-banner {
+      display: none;
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      color: var(--crimson-text);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.58fr) minmax(340px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .bento-grid { grid-template-columns: 1fr; }
+    }
+
+    .bento-card {
+      background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bottom) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease;
+    }
+    .bento-card:hover { border-color: rgba(255, 255, 255, 0.12); }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .eyebrow.danger { color: var(--crimson-text); }
+
+    .card-subtitle {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ===== Video Stage ===== */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: radial-gradient(circle at 50% 35%, #131c31 0%, #090d17 75%);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stage-wrap.alert-ring {
+      border-color: rgba(239, 68, 68, 0.8);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22);
+    }
+
+    #videoFeed {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+
+    /* Hero-Style Idle Placeholder */
+    .idle-hero {
+      text-align: center;
+      padding: 28px;
+      max-width: 440px;
+    }
+    .idle-hero .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .idle-hero h2 {
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+    .idle-hero h2 strong {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      margin-top: 4px;
+    }
+    .idle-hero p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 12px 0 18px;
+      line-height: 1.5;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--gold-border);
+      color: var(--gold-bright);
+    }
+
+    .hud-overlay {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      gap: 10px;
+    }
+
+    .hud-pill {
+      backdrop-filter: blur(12px);
+      background: rgba(8, 11, 19, 0.78);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .hud-pill.ok {
+      color: var(--gold-bright);
+      border-color: var(--gold-border);
+      background: rgba(11, 16, 28, 0.82);
+    }
+    .hud-pill.warn {
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(120, 53, 15, 0.74);
+    }
+    .hud-pill.alert {
+      color: #fecaca;
+      border-color: rgba(239, 68, 68, 0.7);
+      background: rgba(127, 29, 29, 0.84);
+    }
+
+    /* Alignment Telemetry Gauge */
+    .gauge-panel {
+      margin-top: 14px;
+      background: rgba(7, 10, 18, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .gauge-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .gauge-top strong {
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+    }
+
+    .gauge-track {
+      position: relative;
+      height: 10px;
+      background: #0d1322;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .gauge-safe {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, rgba(240, 201, 84, 0.16), rgba(240, 201, 84, 0.34), rgba(240, 201, 84, 0.16));
+      border-left: 1.5px solid var(--gold);
+      border-right: 1.5px solid var(--gold);
+    }
+    .gauge-marker {
+      position: absolute;
+      top: -2px;
+      width: 6px;
+      height: 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(240, 201, 84, 0.95);
+      transform: translateX(-50%);
+      transition: left 0.08s linear;
+    }
+
+    .gauge-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-top: 8px;
+    }
+
+    /* ===== Right Bento Column ===== */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat-tile {
+      background: linear-gradient(180deg, #121a2d 0%, #0b0f1b 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 14px;
+    }
+    .stat-tile.has-alerts {
+      border-color: var(--crimson-border);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.12) 0%, #0b0f1b 100%);
+    }
+    .stat-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .stat-val.gold { color: var(--gold); }
+    .stat-val.danger { color: #f87171; }
+
+    /* Sliders */
+    .slider-group { margin-bottom: 16px; }
+    .slider-group:last-of-type { margin-bottom: 0; }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.83rem;
+      margin-bottom: 8px;
+      color: var(--text-secondary);
+    }
+    .slider-head strong {
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #1a243b;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid #090c15;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(240, 201, 84, 0.45);
+    }
+
+    /* Incident Log */
+    .log-list {
+      max-height: 250px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-right: 4px;
+    }
+    .log-list::-webkit-scrollbar { width: 5px; }
+    .log-list::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(7, 10, 18, 0.72);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.82rem;
+    }
+    .log-item.noface { border-left-color: var(--crimson); }
+    .log-item strong { display: block; color: var(--text); font-weight: 600; }
+    .log-item small { color: var(--muted); font-size: 0.74rem; }
+    .log-time {
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-pill);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+    }
+
+    .log-empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 22px 10px;
+      background: rgba(7, 10, 18, 0.45);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    .btn-mini {
+      background: var(--surface-pill);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-mini:hover {
+      background: var(--surface-pill-hover);
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <!-- Primary Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f0c954" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.25 3.4 10.1 8 11 4.6-.9 8-5.75 8-11V5l-8-3z"/>
+            <circle cx="12" cy="11" r="2.5"/>
+          </svg>
+        </div>
+        <div class="brand-wordmark">
+          <span class="white">Mbatha's</span>
+          <span class="gold">TechSolutions</span>
+          <span class="brand-tag">ExamGuard</span>
+        </div>
+      </div>
+
+      <div class="source-pill">
+        <span class="source-prefix">Camera</span>
+        <input id="sourceInput" type="text" placeholder="DroidCam IP (e.g. 192.168.43.1) or 0..." />
+        <button id="pillConnectBtn" class="pill-go-btn" title="Connect Camera">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-actions">
+        <div id="navStatusChip" class="status-chip">
+          <span id="liveDot" class="live-dot"></span>
+          <span id="navStatusText">Standby</span>
+        </div>
+        <button id="startBtn" class="btn-gold">Connect &rarr;</button>
+        <button id="stopBtn" class="btn-ghost-danger">Stop</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sub-Navigation Bar (Background & Feature Pills) -->
+  <nav class="subnav">
+    <div class="subnav-inner">
+      <div class="quick-pills">
+        <button id="bgStudio" class="sub-pill active">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10" r="3"/><path d="M7 20c.8-2.6 2.7-4 5-4s4.2 1.4 5 4"/></svg>
+          Studio Cutout
+        </button>
+        <button id="bgBlur" class="sub-pill">Blur Room</button>
+        <button id="bgOff" class="sub-pill">Original Feed</button>
+
+        <span class="subnav-divider"></span>
+
+        <button id="toggleAudio" class="sub-pill active">Voice Alerts: ON</button>
+        <button id="toggleMirror" class="sub-pill active">Mirror: ON</button>
+        <button id="toggleDots" class="sub-pill active">Landmarks: ON</button>
+      </div>
+
+      <div class="subnav-meta">
+        <span>Offline AI Engine</span>
+        <span>&bull;</span>
+        <strong id="subFps">0 FPS</strong>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Bento Layout -->
+  <main class="shell">
+    <div id="errorBanner" class="error-banner"></div>
+
+    <div class="bento-grid">
+      <!-- Left: Proctoring Video Stage -->
+      <section class="bento-card">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow">Live Proctoring Stage</div>
+            <div class="card-subtitle" id="sourceMeta">Awaiting camera connection</div>
+          </div>
+          <div id="metricsPill" class="hud-pill">0 FPS &bull; 0 Faces</div>
+        </div>
+
+        <div id="stageWrap" class="stage-wrap">
+          <img id="videoFeed" alt="Live camera feed" />
+
+          <div id="idlePlaceholder" class="idle-hero">
+            <div class="hero-eyebrow">All-In-One Offline Proctoring</div>
+            <h2>Monitor, Track &amp; Protect With<strong>MBATHA'S EXAMGUARD</strong></h2>
+            <p>Enter your phone's DroidCam IP address in the bar above to start real-time head tracking with studio background privacy.</p>
+            <button id="heroConnectBtn" class="btn-glass">Launch Camera Feed &rarr;</button>
+          </div>
+
+          <div class="hud-overlay">
+            <div id="statusPill" class="hud-pill">STANDBY</div>
+          </div>
+        </div>
+
+        <div class="gauge-panel">
+          <div class="gauge-top">
+            <span>Head Alignment Telemetry (Nose Ratio)</span>
+            <strong id="ratioText">0.50</strong>
+          </div>
+          <div class="gauge-track">
+            <div id="gaugeSafe" class="gauge-safe" style="left: 32%; width: 36%;"></div>
+            <div id="gaugeMarker" class="gauge-marker" style="left: 50%;"></div>
+          </div>
+          <div class="gauge-ticks">
+            <span>Left Turn</span>
+            <span>Safe Center Band</span>
+            <span>Right Turn</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Bento Telemetry, Calibration & Incident Log -->
+      <aside class="side-stack">
+        <div class="stat-grid">
+          <div id="violationTile" class="stat-tile">
+            <div class="stat-label">Warnings</div>
+            <div id="statViolations" class="stat-val danger">0</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Look-Away</div>
+            <div id="statAway" class="stat-val gold">0.0s</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Faces</div>
+            <div id="statFaces" class="stat-val">0</div>
+          </div>
+        </div>
+
+        <div class="bento-card">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Calibration Controls</div>
+              <div class="card-subtitle">Live tuning without restarting stream</div>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <span>Head-Turn Tolerance</span>
+              <strong id="toleranceLabel">0.32 &ndash; 0.68</strong>
+            </div>
+            <input id="toleranceSlider" type="range" min="0.10" max="0.26" step="0.01" value="0.18" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <span>Violation Dwell Time</span>
+              <strong id="dwellLabel">1.2s</strong>
+            </div>
+            <input id="dwellSlider" type="range" min="0.5" max="3.0" step="0.1" value="1.2" />
+          </div>
+        </div>
+
+        <div class="bento-card">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Incident Log</div>
+              <div class="card-subtitle">Timestamped proctoring events</div>
+            </div>
+            <button id="clearLogBtn" class="btn-mini">Clear</button>
+          </div>
+          <div id="logList" class="log-list">
+            <div class="log-empty">No violations recorded in this session.</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/js/signalr.min.js"></script>
+  <script>
+    const els = {
+      sourceInput: document.getElementById("sourceInput"),
+      pillConnectBtn: document.getElementById("pillConnectBtn"),
+      heroConnectBtn: document.getElementById("heroConnectBtn"),
+      startBtn: document.getElementById("startBtn"),
+      stopBtn: document.getElementById("stopBtn"),
+      navStatusChip: document.getElementById("navStatusChip"),
+      navStatusText: document.getElementById("navStatusText"),
+      liveDot: document.getElementById("liveDot"),
+      subFps: document.getElementById("subFps"),
+      sourceMeta: document.getElementById("sourceMeta"),
+      errorBanner: document.getElementById("errorBanner"),
+      stageWrap: document.getElementById("stageWrap"),
+      videoFeed: document.getElementById("videoFeed"),
+      idlePlaceholder: document.getElementById("idlePlaceholder"),
+      statusPill: document.getElementById("statusPill"),
+      metricsPill: document.getElementById("metricsPill"),
+      ratioText: document.getElementById("ratioText"),
+      gaugeSafe: document.getElementById("gaugeSafe"),
+      gaugeMarker: document.getElementById("gaugeMarker"),
+      violationTile: document.getElementById("violationTile"),
+      statViolations: document.getElementById("statViolations"),
+      statAway: document.getElementById("statAway"),
+      statFaces: document.getElementById("statFaces"),
+      bgStudio: document.getElementById("bgStudio"),
+      bgBlur: document.getElementById("bgBlur"),
+      bgOff: document.getElementById("bgOff"),
+      toleranceSlider: document.getElementById("toleranceSlider"),
+      toleranceLabel: document.getElementById("toleranceLabel"),
+      dwellSlider: document.getElementById("dwellSlider"),
+      dwellLabel: document.getElementById("dwellLabel"),
+      toggleAudio: document.getElementById("toggleAudio"),
+      toggleMirror: document.getElementById("toggleMirror"),
+      toggleDots: document.getElementById("toggleDots"),
+      clearLogBtn: document.getElementById("clearLogBtn"),
+      logList: document.getElementById("logList")
+    };
+
+    const currentSettings = {
+      minStraightRatio: 0.32,
+      maxStraightRatio: 0.68,
+      violationDwellSeconds: 1.2,
+      audioEnabled: true,
+      mirror: true,
+      showLandmarks: true,
+      backgroundMode: "studio"
+    };
+
+    let streamAttached = false;
+
+    const savedIp = localStorage.getItem("examguard_source");
+    if (savedIp) els.sourceInput.value = savedIp;
+
+    function attachStream() {
+      if (!streamAttached) {
+        els.videoFeed.src = "/video-feed?t=" + Date.now();
+        els.videoFeed.style.display = "block";
+        els.idlePlaceholder.style.display = "none";
+        streamAttached = true;
+      }
+    }
+
+    function detachStream() {
+      if (streamAttached) {
+        els.videoFeed.removeAttribute("src");
+        els.videoFeed.style.display = "none";
+        els.idlePlaceholder.style.display = "block";
+        streamAttached = false;
+      }
+    }
+
+    function setBackgroundButtons(mode) {
+      els.bgStudio.classList.toggle("active", mode === "studio");
+      els.bgBlur.classList.toggle("active", mode === "blur");
+      els.bgOff.classList.toggle("active", mode === "off");
+    }
+
+    function renderSnapshot(s) {
+      if (s.errorMessage) {
+        els.errorBanner.textContent = s.errorMessage;
+        els.errorBanner.style.display = "block";
+      } else {
+        els.errorBanner.style.display = "none";
+      }
+
+      if (s.isRunning) {
+        attachStream();
+        els.sourceMeta.textContent = s.source ? `Connected: ${s.source}` : "Live stream active";
+      } else {
+        detachStream();
+        els.sourceMeta.textContent = "Awaiting camera connection";
+      }
+
+      els.liveDot.className = "live-dot" + (s.isViolation ? " alert" : s.isRunning ? " live" : "");
+      els.navStatusChip.className = "status-chip" + (s.isViolation ? " alert" : "");
+      els.navStatusText.textContent = s.isViolation ? "Alert Active" : s.isRunning ? "Monitoring" : "Standby";
+      els.stageWrap.classList.toggle("alert-ring", Boolean(s.isViolation));
+
+      let pillClass = "hud-pill";
+      let pillText = s.state.toUpperCase();
+      if (!s.isRunning) {
+        pillText = "STANDBY";
+      } else if (s.isViolation) {
+        pillClass += " alert";
+        pillText = s.state === "NoFace" ? "ALERT • NO FACE DETECTED" : "ALERT • DO NOT COPY";
+      } else if (s.state === "LookingStraight") {
+        pillClass += " ok";
+        pillText = "LOOKING STRAIGHT";
+      } else if (s.state === "Connecting") {
+        pillText = "CONNECTING...";
+      } else {
+        pillClass += " warn";
+        pillText = "WARNING • " + s.state.toUpperCase();
+      }
+      els.statusPill.className = pillClass;
+      els.statusPill.textContent = pillText;
+
+      els.subFps.textContent = `${s.fps} FPS`;
+      els.metricsPill.textContent = `${s.fps} FPS • ${s.faceCount} ${s.faceCount === 1 ? "Face" : "Faces"}`;
+      els.statViolations.textContent = s.violationCount;
+      els.violationTile.classList.toggle("has-alerts", s.violationCount > 0);
+      els.statAway.textContent = `${Number(s.awaySeconds).toFixed(1)}s`;
+      els.statFaces.textContent = s.faceCount;
+
+      const clampedRatio = Math.max(0, Math.min(1, s.noseRatio));
+      els.ratioText.textContent = Number(s.noseRatio).toFixed(2);
+      els.gaugeMarker.style.left = `${clampedRatio * 100}%`;
+
+      if (s.settings) {
+        const min = s.settings.minStraightRatio;
+        const max = s.settings.maxStraightRatio;
+        els.gaugeSafe.style.left = `${min * 100}%`;
+        els.gaugeSafe.style.width = `${(max - min) * 100}%`;
+        if (s.settings.backgroundMode) {
+          setBackgroundButtons(s.settings.backgroundMode);
+        }
+      }
+
+      if (!s.alerts || s.alerts.length === 0) {
+        els.logList.innerHTML = `<div class="log-empty">No violations recorded in this session.</div>`;
+      } else {
+        els.logList.innerHTML = s.alerts.map(a => `
+          <div class="log-item ${a.state === "NoFace" ? "noface" : ""}">
+            <div>
+              <strong>#${a.id} ${a.state}</strong>
+              <small>Away ${a.awaySeconds}s &bull; Ratio ${a.noseRatio}</small>
+            </div>
+            <span class="log-time">${a.time}</span>
+          </div>
+        `).join("");
+      }
+    }
+
+    async function pushSettings() {
+      await fetch("/api/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(currentSettings)
+      });
+    }
+
+    async function connectCamera() {
+      const source = els.sourceInput.value.trim() || "0";
+      localStorage.setItem("examguard_source", source);
+      detachStream();
+      await fetch("/api/camera/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ source })
+      });
+    }
+
+    els.startBtn.addEventListener("click", connectCamera);
+    els.pillConnectBtn.addEventListener("click", connectCamera);
+    els.heroConnectBtn.addEventListener("click", connectCamera);
+    els.sourceInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") connectCamera();
+    });
+
+    els.stopBtn.addEventListener("click", async () => {
+      await fetch("/api/camera/stop", { method: "POST" });
+      detachStream();
+    });
+
+    els.clearLogBtn.addEventListener("click", async () => {
+      await fetch("/api/alerts/clear", { method: "POST" });
+    });
+
+    function wireBgMode(btn, mode) {
+      btn.addEventListener("click", () => {
+        currentSettings.backgroundMode = mode;
+        setBackgroundButtons(mode);
+        pushSettings();
+      });
+    }
+    wireBgMode(els.bgStudio, "studio");
+    wireBgMode(els.bgBlur, "blur");
+    wireBgMode(els.bgOff, "off");
+
+    els.toleranceSlider.addEventListener("input", () => {
+      const spread = parseFloat(els.toleranceSlider.value);
+      const min = +(0.5 - spread).toFixed(2);
+      const max = +(0.5 + spread).toFixed(2);
+      currentSettings.minStraightRatio = min;
+      currentSettings.maxStraightRatio = max;
+      els.toleranceLabel.textContent = `${min.toFixed(2)} – ${max.toFixed(2)}`;
+      pushSettings();
+    });
+
+    els.dwellSlider.addEventListener("input", () => {
+      const val = parseFloat(els.dwellSlider.value);
+      currentSettings.violationDwellSeconds = val;
+      els.dwellLabel.textContent = `${val.toFixed(1)}s`;
+      pushSettings();
+    });
+
+    function wireToggle(btn, key, labelPrefix) {
+      btn.addEventListener("click", () => {
+        currentSettings[key] = !currentSettings[key];
+        const on = currentSettings[key];
+        btn.classList.toggle("active", on);
+        btn.classList.toggle("muted-off", !on && key === "audioEnabled");
+        btn.textContent = `${labelPrefix}: ${on ? "ON" : "OFF"}`;
+        pushSettings();
+      });
+    }
+    wireToggle(els.toggleAudio, "audioEnabled", "Voice Alerts");
+    wireToggle(els.toggleMirror, "mirror", "Mirror");
+    wireToggle(els.toggleDots, "showLandmarks", "Landmarks");
+
+    async function initRealtime() {
+      const initial = await fetch("/api/status").then(r => r.json());
+      renderSnapshot(initial);
+
+      if (window.signalR) {
+        const connection = new signalR.HubConnectionBuilder()
+          .withUrl("/examHub")
+          .withAutomaticReconnect()
+          .build();
+
+        connection.on("TelemetryUpdate", renderSnapshot);
+        try {
+          await connection.start();
+          return;
+        } catch (err) {
+          console.warn("SignalR fallback to polling:", err);
+        }
+      }
+
+      setInterval(async () => {
+        const snap = await fetch("/api/status").then(r => r.json());
+        renderSnapshot(snap);
+      }, 250);
+    }
+
+    initRealtime();
+  </script>
+</body>
+</html>
